@@ -5,6 +5,7 @@ use axum::{
 use sqlx::sqlite::SqlitePool;
 
 mod handler;
+use crate::handler::*;
 
 #[derive(Clone)]
 pub struct AppState {
@@ -24,10 +25,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/", get(|| async { "Hello, World!" }))
         .route(
             "/todos",
-            post(handler::create_todo::invoke)
-                .put(handler::update_todo::invoke)
-                .delete(handler::delete_todo::invoke)
-                .get(handler::fetch_todos::invoke),
+            post(create_todo::invoke)
+                .put(update_todo::invoke)
+                .delete(delete_todo::invoke)
+                .get(fetch_todos::invoke),
         )
         .with_state(state);
 
